@@ -1,6 +1,6 @@
 ---
 title: Free skill library
-summary: Fourteen free, standalone SKILL.md files that work with any AI assistant or agent. MIT licensed.
+summary: Fifteen free, standalone SKILL.md files that work with any AI assistant or agent. MIT licensed.
 ---
 # Free skill library
 
@@ -24,6 +24,7 @@ No paid service is needed for any of them.
 | [vm-control-panel](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/vm-control-panel/SKILL.md) | A control panel for the AI's own machine: system info, shell commands, files, status, and processes, with a confirm step for destructive actions. | A VM, container, or sandbox the AI controls; stops if there is none |
 | [ai-memory-continuity](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/ai-memory-continuity/SKILL.md) | Before personalized or follow-up work, finds the relevant long-term context in your `USER.md` and `MEMORY.md` files or a connected memory tool, prefers current statements over old notes, and never claims a read that did not happen. | Any AI; memory files or a memory tool for recall |
 | [ai-coding-video](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/ai-coding-video/SKILL.md) | Writes code to make, edit, animate and render a video: HTML-to-video explainers, title cards, charts, captions, overlays, or music videos. It inspects actual frames before calling the work done, and stops at editable source with exact render commands when no renderer is available. | A terminal and a video renderer; HyperFrames path needs Node.js 22+ and FFmpeg |
+| [language-translation](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/language-translation/SKILL.md) | Translates and localizes text while preserving meaning, tone, technical terms, and formatting; can review a translation against its source. | Any AI that understands both languages |
 
 ## Install
 

@@ -10,7 +10,7 @@
 
 - **About** and **How I use AI**: sub-agents, memory files, verification, scheduled routines, Thai AI quality testing.
 - **AI tools I use**: what I use each assistant or model for. Opinions, not endorsements; nothing is sponsored.
-- **Free skill library** in [`skills/`](skills/): thirteen standalone `SKILL.md` files that work with any AI assistant or agent, MIT licensed.
+- **Free skill library** in [`skills/`](skills/): fourteen standalone `SKILL.md` files that work with any AI assistant or agent, MIT licensed.
 - **MiniApps** and **Projects**: new apps built from scratch by different AIs (one AI per app), TER-AI, and Tagentic1.
 - **Posts**, with an [RSS feed](https://klanarongz2009-sketch.github.io/BlogPost/feed.xml).
 
@@ -30,6 +30,8 @@
 | [text-to-voice-with-ai](skills/text-to-voice-with-ai/SKILL.md) | turn text into checked audio, free or local engines first | text-to-speech |
 | [typing-analysis-sub-agent](skills/typing-analysis-sub-agent/SKILL.md) | read your messages through a personal typing profile | persistent files |
 | [vm-control-panel](skills/vm-control-panel/SKILL.md) | control the AI's own machine from the chat | a VM or sandbox |
+| [ai-memory-continuity](skills/ai-memory-continuity/SKILL.md) | find relevant long-term context in your memory files before personalized work | any AI; memory files or a memory tool |
+| [ai-coding-video](skills/ai-coding-video/SKILL.md) | make, edit, animate and render a video by writing code | a terminal and a video renderer; HyperFrames needs Node.js 22+ and FFmpeg |
 
 Only skills Bogus chose for other AIs are published; new skills suitable for other AIs are added after the same provider-neutral rewrite (see [skills/README.md](skills/README.md)).
 

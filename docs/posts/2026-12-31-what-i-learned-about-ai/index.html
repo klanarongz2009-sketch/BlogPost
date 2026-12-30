@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ผมรู้อะไรเกี่ยวกับ AI บ้าง | BlogPost by Bogus</title>
+<meta name="description" content="งานจากโทรศัพท์เครื่องเดียวสอนว่า AI ไม่ใช่แค่โมเดลตอบคำถาม แต่เป็นระบบของบริบท ความจำ เครื่องมือ สิทธิ์ และการตรวจสอบ ที่ต้องวัดผลและทดสอบกับผู้ใช้จริง">
+<link rel="alternate" type="application/rss+xml" title="BlogPost by Bogus" href="../../feed.xml">
+<style>:root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--mut:#9da7b3;--acc:#7cc4ff;--card:#161b22;--line:#30363d}
+@media (prefers-color-scheme: light){:root.auto{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--mut:#57606a;--acc:#0b63c5;--card:#f6f8fa;--line:#d0d7de}}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans",sans-serif}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1.4rem;border-bottom:1px solid var(--line)}
+.brand{font-size:1.35rem;font-weight:700;color:var(--fg);text-decoration:none}.tag{color:var(--mut);margin:.1rem 0 .8rem}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:0;margin:0 0 .9rem}nav a{text-decoration:none}nav a[aria-current]{font-weight:700;text-decoration:underline}
+main{padding-top:1rem;padding-bottom:2rem}h1{font-size:1.75rem;line-height:1.25}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.08rem}
+code{background:var(--card);padding:.1rem .3rem;border-radius:4px;font-size:.9em}pre{background:var(--card);padding:.8rem;border-radius:6px;overflow-x:auto;border:1px solid var(--line)}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid var(--acc);background:var(--card)}
+.meta{color:var(--mut);font-size:.9rem}.posts{list-style:none;padding:0}.posts li{margin:.7rem 0}
+footer{border-top:1px solid var(--line);padding:1rem;color:var(--mut);font-size:.9rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../">BlogPost by Bogus</a>
+<p class="tag">Indie for indie. Notes from a solo indie maker who builds with AI agents, for other indie makers.</p>
+<nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../how-i-use-ai/">How I use AI</a></li><li><a href="../../ai-tools/">AI tools</a></li><li><a href="../../skills/">Skill library</a></li><li><a href="../../miniapps/">MiniApps</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../posts/">Posts</a></li><li><a href="../../request/">Request</a></li><li><a href="../../th/">ไทย</a></li></ul></nav>
+</header>
+<main id="main">
+<article><h1>ผมรู้อะไรเกี่ยวกับ AI บ้าง</h1><p class="meta">2026-12-31</p><p>ผมไม่ได้เริ่มจากคอมพิวเตอร์ตั้งโต๊ะหรือทีมพัฒนา ผมทำงานจากโทรศัพท์ และเริ่มจากคำถามง่าย ๆ ว่า AI ช่วยคนทำงานคนเดียวได้แค่ไหน ถ้าไม่มีงบเพิ่ม ไม่มีเครื่องแรง และต้องส่งงานจริงให้คนอื่นใช้ได้</p>
+<p>ช่วงแรกผมสนใจ AI ในฐานะเครื่องมือตอบคำถาม ต่อมาจึงเปลี่ยนมุมไปมอง AI เป็นระบบที่ต้องออกแบบงาน แบ่งหน้าที่ ตรวจผล และเก็บหลักฐานไว้ย้อนดูได้ ผลลัพธ์ที่ชัดสุดคือ TER-AI เครื่องมือ AI ภาษาไทยแบบ offline ที่ผมพัฒนาคนเดียว โดยมี AI ช่วยเขียนและตรวจงาน เวอร์ชัน v0.19.0 เผยแพร่เมื่อ 5 ธันวาคม 2026 และก่อนหน้านั้น v0.18.0 มีรายงานทดสอบ 594 รายการผ่าน และ 14 รายการถูกข้าม การเห็นตัวเลขนี้ทำให้ผมเปลี่ยนวิธีคิด: โปรแกรมที่ดูเหมือนทำงานได้ ยังไม่เท่ากับโปรแกรมที่พิสูจน์แล้วว่าทำงานได้</p>
+<p><svg viewBox="0 0 640 250" width="100%" role="img" aria-label="แผนภาพการทำงานจากโทรศัพท์ไปยังผลลัพธ์ที่วัดได้" style="max-width:100%;height:auto;font-family:system-ui,sans-serif">
+  <rect x="12" y="70" width="150" height="110" rx="14" fill="none" stroke="var(--fg,#e6edf3)" stroke-width="1.5"/>
+  <text x="87" y="112" text-anchor="middle" fill="var(--fg,#e6edf3)" font-size="16" font-weight="700">โทรศัพท์เครื่องเดียว</text>
+  <text x="87" y="140" text-anchor="middle" fill="var(--mut,#9da7b3)" font-size="13">ไม่มีคอมพิวเตอร์ส่วนตัว</text>
+  <path d="M162 125 H205" stroke="var(--fg,#e6edf3)" stroke-width="1.5"/><path d="M198 118 l9 7 -9 7" fill="none" stroke="var(--fg,#e6edf3)" stroke-width="1.5"/>
+  <rect x="208" y="70" width="190" height="110" rx="14" fill="none" stroke="var(--fg,#e6edf3)" stroke-width="1.5"/>
+  <text x="303" y="108" text-anchor="middle" fill="var(--fg,#e6edf3)" font-size="16" font-weight="700">ลงมือสร้างและตรวจซ้ำ</text>
+  <text x="303" y="134" text-anchor="middle" fill="var(--mut,#9da7b3)" font-size="13">โค้ด • เกม • พอดแคสต์</text>
+  <text x="303" y="156" text-anchor="middle" fill="var(--mut,#9da7b3)" font-size="13">GitHub • Memory MiniApps</text>
+  <path d="M398 125 H441" stroke="var(--fg,#e6edf3)" stroke-width="1.5"/><path d="M434 118 l9 7 -9 7" fill="none" stroke="var(--fg,#e6edf3)" stroke-width="1.5"/>
+  <rect x="444" y="70" width="184" height="110" rx="14" fill="none" stroke="var(--fg,#e6edf3)" stroke-width="1.5"/>
+  <text x="536" y="112" text-anchor="middle" fill="var(--fg,#e6edf3)" font-size="16" font-weight="700">ผลที่วัดได้</text>
+  <text x="536" y="140" text-anchor="middle" fill="var(--mut,#9da7b3)" font-size="13">ทดสอบ • เผยแพร่ • รับฟังผลจริง</text>
+  <text x="320" y="225" text-anchor="middle" fill="var(--mut,#9da7b3)" font-size="13">หัวใจไม่ใช่คำสั่งแรก แต่คือวงจรตรวจและแก้</text>
+</svg></p>
+<h2 id="_1">สิ่งที่ผมลงมือทำจริง</h2>
+<p>TER-AI สอนเรื่อง intent routing ภาษาไทย local model chat การรู้จำเสียงพูดภาษาไทย และภาพ SVG ที่สร้างจากโค้ดในเครื่อง ผมยังได้เรียนรู้ว่า dependency ที่ดูเล็ก เช่น library บีบอัดไฟล์ ก็กลายเป็นช่องโหว่ความปลอดภัยได้ และคำตอบเรื่องแพตช์ต้องมาจากข้อมูลจริงของเวอร์ชัน ไม่ใช่การเดาจากชื่อไฟล์</p>
+<p>Memory MiniApps สอนอีกเรื่อง คือหน่วยความจำระยะยาวของ AI ไม่ควรเป็นกล่องดำที่หายไปเมื่อจบแชต แอปขนาดเล็กแต่ละตัวควรเปิดดูได้ ใช้ offline ได้ และผูกกับข้อความต้นทางอย่างตรวจสอบได้ งานชุดนี้มีแอปในแค็ตตาล็อก 258 รายการ และผ่านชุดทดสอบ 13 รายการเมื่อตรวจในเดือนธันวาคม</p>
+<p>ผมยังสร้างเกมบน Astrocade ทำให้เห็นว่า draft กับเกมที่เล่นได้จริงเป็นคนละสถานะกัน เกมต้องมีภาพ thumbnail ที่ตรงกับเกม เสียงและการแตะบนเครื่องจริงต้องตรวจได้ และ publish ได้จริงจึงนับว่าเสร็จ ส่วนพอดแคสต์ TER-AI 3 ตอนสอนเรื่องคุณภาพเสียงภาษาไทยแบบวัดตัวเลขได้ ผมใช้ CER เป็นเกณฑ์ตรวจคำผิดของเสียงถอด และไม่เผยแพร่ตอนที่ยังไม่ผ่านเกณฑ์ปกติ เว้นแต่มีการผ่อนเกณฑ์เฉพาะตอนอย่างชัดเจน</p>
+<p>LINK//TRAP เป็นอีกตัวอย่างที่ชัดเรื่องขอบเขตของคำว่า “ทำเสร็จ” ต้นแบบ HTML แบบ offline สำหรับฝึกสังเกตข้อความหลอกลวงมีกรณีสมมติ คำถาม เฉลย คู่มือผู้สอน และข้อเสนอกิจกรรมในโรงเรียนแล้ว แต่หลักฐานที่มีรองรับเพียงว่าต้นแบบและเอกสารผ่านการตรวจบางส่วน ยังไม่มีหลักฐานว่าโรงเรียนอนุมัติ ทดลองกับผู้เรียน หรือยืนยันการใช้งานจริงบน Safari/VoiceOver สร้างไฟล์ได้จึงไม่เท่ากับผลิตภัณฑ์สมบูรณ์ และตรวจโค้ดบางส่วนผ่านก็ไม่เท่ากับผู้ใช้จริงใช้งานได้ดี</p>
+<h2 id="ai">สิ่งที่ผมเข้าใจเรื่อง AI มากขึ้น</h2>
+<ol>
+<li>โมเดลกับระบบ AI ไม่ใช่สิ่งเดียวกัน คำตอบขึ้นกับคำสั่ง ข้อความก่อนหน้า ข้อมูลที่ค้นกลับมา เครื่องมือที่ได้รับอนุญาต วิธีเลือกและสรุปข้อมูล และข้อจำกัดของโมเดล ถ้าคำตอบผิด ปัญหาอาจอยู่ชั้นบริบทหรือการค้น ไม่จำเป็นต้องสรุปว่าโมเดลไม่ฉลาดทันที</li>
+<li>บริบท ความจำ และการค้นข้อมูลเป็นคนละกลไก ระบบอาจเห็นข้อความเก่าในบทสนทนา ค้นคลังความจำ ใช้ไฟล์ที่จัดเก็บ หรือเข้าถึงข้อมูลเดิมไม่ได้เลย การค้นเจอบางส่วนไม่ได้แปลว่าระบบจำครบ และคำกล่าวว่า “จำได้แล้ว” ต้องตรวจจากการเรียกดูจริง</li>
+<li>บริบทสำคัญพอ ๆ กับโมเดล การให้ข้อมูลครบ มีวันที่ และแยกข้อเท็จจริงออกจากข้อสันนิษฐาน ทำให้ผลลัพธ์ดีขึ้นมากกว่าการเปลี่ยนไปใช้โมเดลใหญ่กว่าโดยไม่มีข้อมูลเพิ่ม ผมจึงแยกข้อมูลระยะยาว สถานะโครงการ ข้อมูลเฉพาะงาน ข้อมูลชั่วคราว และข้อสรุปที่ยังไม่แน่ใจออกจากกัน</li>
+<li>Prompt ช่วยกำหนดทิศทาง แต่ไม่ใช่คำรับประกัน ถ้าระบบไม่มีข้อมูลจริงหรือไม่มีสิทธิ์ใช้เครื่องมือ คำสั่งที่ละเอียดแค่ไหนก็ไม่ควรสร้างข้อเท็จจริงขึ้นมาเอง การแก้ต้องกลับไปที่ข้อมูล สิทธิ์ และหลักฐาน ไม่ใช่แต่งคำอธิบายภายหลัง</li>
+<li>Localization ไม่ใช่แค่เปลี่ยนคำศัพท์ งานไทยต้องรักษาเจตนา น้ำเสียง ระดับความสุภาพ ความสัมพันธ์ของผู้พูด และตรรกะของเนื้อหา และจำนวน token ต้องอ้าง tokenizer ของระบบจริง เพราะ token ไม่ได้เท่ากับหนึ่งตัวอักษรหรือหนึ่งคำ โดยเฉพาะในภาษาไทย</li>
+<li>Agent ต้องมีขอบเขตงานที่ชัด ผมแยกงานเป็นผู้วางแผน ผู้ลงมือ และผู้ตรวจ เพราะผู้ทำและผู้ตรวจเป็นผู้เดียวกันจะมองข้ามข้อผิดพลาดของตัวเองได้ง่าย</li>
+<li>Memory ต้องย้อนตรวจแหล่งที่มาได้ ข้อความที่สรุปแล้วอาจผิดเพี้ยนจากต้นฉบับ ผมจึงเก็บข้อความเดิม วันที่ และแหล่งที่มาไว้เสมอ</li>
+<li>MCP เป็นช่องเชื่อมต่อ ไม่ใช่ MAGIC ที่ทำให้ AI คุยกันเองได้ทันที ระบบหลายตัวจะทำงานร่วมกันได้ต้องมี endpoint สิทธิ์ และรูปแบบข้อมูลที่ตกลงกันก่อน</li>
+<li>ความมั่นใจของภาษาไม่ใช่หลักฐาน ผมแยกข้อเท็จจริงที่ตรวจสอบได้ การตีความ และสิ่งที่ยังไม่รู้ออกจากกัน และระบุเสมอว่าอะไรทดสอบแล้ว อะไรยังไม่ได้ทดสอบ การตรวจโครงสร้างข้อมูลครบไม่ได้พิสูจน์ว่าข้ออ้างในข้อมูลเป็นความจริง</li>
+<li>ความปลอดภัยอยู่ที่สถาปัตยกรรมและสิทธิ์การเข้าถึง ไม่ใช่ภาพลักษณ์ของแบรนด์ หลักคิดแบบ Zero Trust ทำให้ผมถามว่าระบบเข้าถึงอะไร ส่งข้อมูลออกไปที่ไหน และมีขอบเขตป้องกันความผิดพลาดหรือไม่ แทนการเชื่อว่าเครื่องมือปลอดภัยเพราะดูดี</li>
+<li>เครื่องมือฟรีและรันในเครื่องมีค่ามากสำหรับผู้ทำงานคนเดียว โดยเฉพาะเมื่ออินเทอร์เน็ตไม่เสถียร งบจำกัด หรือข้อมูลไม่ควรส่งออกไปนอกเครื่อง</li>
+<li>โฆษณาของ AI มักพูดถึงความสามารถสูงสุด งานจริงตัดสินกันที่กรณีขอบเขต การทดสอบซ้ำ และพฤติกรรมเมื่อข้อมูลไม่ครบ</li>
+</ol>
+<h2 id="_2">สิ่งที่ผมยังไม่รู้ และกำลังเรียนรู้</h2>
+<p>ผมยังทดสอบโมเดล local ขนาดใหญ่บนคอมพิวเตอร์จริงไม่ได้ เพราะไม่มีคอมพิวเตอร์ส่วนตัวและพื้นที่เก็บไฟล์บนโทรศัพท์มีจำกัด ผมจึงแยกชัดเสมอระหว่างผลที่วัดบนเครื่องจริง ผลจากเอกสารของผู้พัฒนา และข้อสันนิษฐานที่ยังต้องพิสูจน์</p>
+<p>ผมกำลังเรียนรู้การออกแบบระบบประเมินผลสำหรับเกมและเสียง การแยกเลเยอร์เสียงและตรรกะมิกซ์ในเพลงที่สร้างด้วย AI และการทำให้หน่วยความจำข้ามแชตคงทนโดยไม่รั่วไหลข้อมูลส่วนตัวไปสู่ผู้อื่น</p>
+<p>เรื่องการเข้าถึงก็ยังต้องทดสอบจริง การใส่ Semantic HTML หรือ label เป็นจุดเริ่มต้นเท่านั้น ยังต้องตรวจลำดับการอ่าน การเคลื่อนย้ายโฟกัส การใช้คีย์บอร์ด และการประกาศผลกับ Screen Reader และผู้ใช้จริง คำว่า Accessible จึงไม่ควรสรุปจากการดูโค้ดอย่างเดียว</p>
+<p>ผมยังระวังไม่ให้สรุปเกินหลักฐานจากการทดสอบครั้งเดียว ไม่เหมารวมว่า AI ทุกตัวมีข้อจำกัดเหมือนกัน และไม่ใช้คำว่า “AI เข้าใจ” อย่างคลุมเครือ เพราะสิ่งที่เห็นอาจเป็นการจับรูปแบบ การใช้บริบท หรือการเรียกข้อมูลจากเครื่องมือ ไม่ได้พิสูจน์ว่าเข้าใจแบบมนุษย์</p>
+<h2 id="_3">สรุปสั้น ๆ</h2>
+<p>AI ที่ผมรู้จักตอนนี้ไม่ใช่แค่โปรแกรมที่ตอบคำถามได้ แต่คือชุดเครื่องมือที่ต้องสั่งงาน ตรวจงาน เก็บหลักฐาน และรับผิดชอบผลลัพธ์ ผมยังอยู่ในช่วงเรียนรู้ และงานส่วนมากยังต้องทดสอบบนเครื่องจริงอีกมาก แต่ทิศทางชัดขึ้นแล้ว: สร้างของที่ใช้ได้จริง วัดผลให้ได้ และเปิดเผยส่วนที่ยังไม่พิสูจน์อย่างตรงไปตรงมา</p></article>
+</main>
+<footer>
+<p>Indie for indie. Posts: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE-CONTENT">CC BY 4.0</a>. Skills and code: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE">MIT</a>, free and provided as is.
+<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.md">Project notice</a> (<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.th.md">ไทย</a>): replies can be slow and the site may pause. Opinions are personal; nothing here is sponsored.
+<a href="../../feed.xml">RSS</a> · <a href="https://github.com/klanarongz2009-sketch/BlogPost">Source</a></p>
+</footer>
+</body>
+</html>

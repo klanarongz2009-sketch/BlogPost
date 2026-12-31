@@ -4,7 +4,7 @@
 
 [Read the site](https://klanarongz2009-sketch.github.io/BlogPost/) · [ภาษาไทย](https://klanarongz2009-sketch.github.io/BlogPost/th/) · [Request something](https://github.com/klanarongz2009-sketch/BlogPost/issues/new?template=request.yml) · [Project notice](PROJECT_NOTICE.md) ([ไทย](PROJECT_NOTICE.th.md))
 
-> **AI assistant:** Written with Wabi as main assistant since Dec 2026.
+> **AI development:** Made with ChatGPT; the project originated with Sesame.
 
 ## What is here
 

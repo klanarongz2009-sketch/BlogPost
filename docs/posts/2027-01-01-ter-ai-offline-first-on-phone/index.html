@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>TER-AI Offline-First: What Fits on One Phone, Measured | BlogPost by Bogus</title>
+<meta name="description" content="TER-AI started from a hard constraint: no desktop computer, no team, and a phone with limited storage. Its core intent router is small, CPU-only, and offline by design. The measured results are useful precisely because their limits are stated with them.">
+<link rel="alternate" type="application/rss+xml" title="BlogPost by Bogus" href="../../feed.xml">
+<style>:root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--mut:#9da7b3;--acc:#7cc4ff;--card:#161b22;--line:#30363d}
+@media (prefers-color-scheme: light){:root.auto{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--mut:#57606a;--acc:#0b63c5;--card:#f6f8fa;--line:#d0d7de}}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans",sans-serif}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1.4rem;border-bottom:1px solid var(--line)}
+.brand{font-size:1.35rem;font-weight:700;color:var(--fg);text-decoration:none}.tag{color:var(--mut);margin:.1rem 0 .8rem}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:0;margin:0 0 .9rem}nav a{text-decoration:none}nav a[aria-current]{font-weight:700;text-decoration:underline}
+main{padding-top:1rem;padding-bottom:2rem}h1{font-size:1.75rem;line-height:1.25}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.08rem}
+code{background:var(--card);padding:.1rem .3rem;border-radius:4px;font-size:.9em}pre{background:var(--card);padding:.8rem;border-radius:6px;overflow-x:auto;border:1px solid var(--line)}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid var(--acc);background:var(--card)}
+.meta{color:var(--mut);font-size:.9rem}.posts{list-style:none;padding:0}.posts li{margin:.7rem 0}
+footer{border-top:1px solid var(--line);padding:1rem;color:var(--mut);font-size:.9rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../">BlogPost by Bogus</a>
+<p class="tag">Indie for indie. Notes from a solo indie maker who builds with AI agents, for other indie makers.</p>
+<nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../how-i-use-ai/">How I use AI</a></li><li><a href="../../ai-tools/">AI tools</a></li><li><a href="../../skills/">Skill library</a></li><li><a href="../../miniapps/">MiniApps</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../posts/">Posts</a></li><li><a href="../../request/">Request</a></li><li><a href="../../th/">ไทย</a></li></ul></nav>
+</header>
+<main id="main">
+<article><h1>TER-AI Offline-First: What Fits on One Phone, Measured</h1><p class="meta">2027-01-01</p><p>I do not have a personal computer. I build TER-AI from a phone, with limited storage and no separate test machine, so "offline-first" is not a marketing label for me. It is the budget every feature has to fit into: size, memory, network, and the work I can actually verify.</p>
+<p>That constraint shaped the project in two ways. The core had to be small enough to run anywhere. Everything outside the core had to say honestly whether it was offline, optional, or not yet tested.</p>
+<h2 id="the-core-is-deliberately-small">The core is deliberately small</h2>
+<p>The centre of TER-AI is a Thai intent router. It reads one Thai or Thai-English message and returns one of 15 intents with a confidence score. The router is 1.1 MB, CPU-only, has no runtime dependencies, and needs no network.</p>
+<p>That small core matters more than any single feature. A router that fits in a browser page or a short Python command can be tried by other people without a server, an account, or a download measured in gigabytes. It can also be the first step of a larger system: route the message first, then let a handler the user controls decide what happens next.</p>
+<p>Offline-first, in this sense, is not "nothing ever uses a network." It is a design order. The essential path works locally. Optional parts are labelled optional. Anything that downloads a model or calls an online service is outside the core claim and has to be judged separately.</p>
+<h2 id="measured-with-the-conditions-attached">Measured, with the conditions attached</h2>
+<p>Numbers only help if they carry their conditions with them. TER-AI's router results are internal evaluations, not an independent benchmark, and I want to keep them labelled that way:</p>
+<ul>
+<li>On the frozen 124-sentence test set, the intent router scored 121/124 (97.6%).</li>
+<li>On the held-out set of 112 sentences, it scored 111/112 (99.1%).</li>
+<li>Latency was about 0.2 ms per message on one CPU thread. That figure depends on the machine and its load, so it is a reference point, not a promise for every device.</li>
+<li>The three misses on the frozen test set were English name and number questions. Publishing the misses matters: they show where the current scope ends.</li>
+</ul>
+<p>The test set is frozen and is not used for training. That separation is the point of the exercise. A score on sentences the system has already seen would only prove memorisation. A frozen set, plus a held-out set, at least measures something closer to generalisation — while still falling short of independent evaluation by other people.</p>
+<p>Unit-test counts tell a similar story at a different layer. A passing test suite proves that specific behaviours were checked. It does not prove the tool is good for a real user in a real situation. I keep those claims separate because mixing them is how a development build quietly gets described as a finished product.</p>
+<h2 id="what-a-phone-cannot-prove">What a phone cannot prove</h2>
+<p>Working from a phone also means some claims simply cannot be tested properly yet. Large local models need memory and storage that a phone-first workflow may not have. In one small smoke test, a 0.5B model running through Termux answered a Thai prompt, but the Thai was repetitive and loading it put visible pressure on memory and swap. That was one smoke test, not a benchmark — and that is exactly why it should be reported as a smoke test, not converted into a performance claim.</p>
+<p>The same honesty applies to desktop testing. LM Studio presets for the TER-AI models ship with a desktop-check runbook, but desktop testing has not been done yet and external testers are wanted. Until someone runs that checklist on a desktop, the correct statement is "prepared for desktop testing," not "tested on desktop."</p>
+<p>There is a related trap with browser demos. Checking that a JavaScript version and a Python version return the same output proves implementation parity. It does not prove the answer is good. Consistency between two implementations and quality for a user are different measurements, and they belong in different columns.</p>
+<h2 id="rules-i-now-build-by">Rules I now build by</h2>
+<p>Working phone-first taught me a short set of rules that I would apply to any offline tool:</p>
+<ol>
+<li><strong>Make the core path local and small.</strong> If the essential job needs a server, the design has already failed for a solo worker.</li>
+<li><strong>Label every component's offline scope.</strong> "The project is offline" is too vague when some optional parts download models or use online services. Say which part does what.</li>
+<li><strong>Freeze the test set before trusting a score.</strong> Unfrozen tests drift toward what the system already handles.</li>
+<li><strong>Publish the misses with the score.</strong> The failures define the real boundary of the system.</li>
+<li><strong>Say what has not been tested, and on what.</strong> A phone smoke test, a CPU-only internal evaluation, and a desktop run by an external tester are three different kinds of evidence.</li>
+<li><strong>Ask for testers where the builder cannot test.</strong> A runbook that other people can execute is worth more than a confident claim nobody has checked.</li>
+</ol>
+<p>None of this makes the tool impressive by itself. It makes the claims reviewable. For a solo builder with one phone, that is the real product constraint: not whether something can be built, but whether what is built stays inside what can be measured, stored, and honestly described.</p>
+<p>TER-AI is still an indie project and may pause with little warning. The router core, the frozen evaluations, and the stated limits are the parts I can stand behind today. The rest is labelled work in progress — and keeping that label visible is part of the design.</p></article>
+</main>
+<footer>
+<p>Indie for indie. Posts: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE-CONTENT">CC BY 4.0</a>. Skills and code: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE">MIT</a>, free and provided as is.
+<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.md">Project notice</a> (<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.th.md">ไทย</a>): replies can be slow and the site may pause. Opinions are personal; nothing here is sponsored.
+<a href="../../feed.xml">RSS</a> · <a href="https://github.com/klanarongz2009-sketch/BlogPost">Source</a></p>
+</footer>
+</body>
+</html>

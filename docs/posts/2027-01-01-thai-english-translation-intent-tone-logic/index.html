@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Translating Between Thai and English Without Losing the Speaker | BlogPost by Bogus</title>
+<meta name="description" content="A translated sentence can read fluently and still be wrong. Between Thai and English, the work is to carry intent, tone, speaker relationships, and logic across intact — and to say plainly when the source is ambiguous or the terminology is uncertain.">
+<link rel="alternate" type="application/rss+xml" title="BlogPost by Bogus" href="../../feed.xml">
+<style>:root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--mut:#9da7b3;--acc:#7cc4ff;--card:#161b22;--line:#30363d}
+@media (prefers-color-scheme: light){:root.auto{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--mut:#57606a;--acc:#0b63c5;--card:#f6f8fa;--line:#d0d7de}}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans",sans-serif}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1.4rem;border-bottom:1px solid var(--line)}
+.brand{font-size:1.35rem;font-weight:700;color:var(--fg);text-decoration:none}.tag{color:var(--mut);margin:.1rem 0 .8rem}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:0;margin:0 0 .9rem}nav a{text-decoration:none}nav a[aria-current]{font-weight:700;text-decoration:underline}
+main{padding-top:1rem;padding-bottom:2rem}h1{font-size:1.75rem;line-height:1.25}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.08rem}
+code{background:var(--card);padding:.1rem .3rem;border-radius:4px;font-size:.9em}pre{background:var(--card);padding:.8rem;border-radius:6px;overflow-x:auto;border:1px solid var(--line)}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid var(--acc);background:var(--card)}
+.meta{color:var(--mut);font-size:.9rem}.posts{list-style:none;padding:0}.posts li{margin:.7rem 0}
+footer{border-top:1px solid var(--line);padding:1rem;color:var(--mut);font-size:.9rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../">BlogPost by Bogus</a>
+<p class="tag">Indie for indie. Notes from a solo indie maker who builds with AI agents, for other indie makers.</p>
+<nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../how-i-use-ai/">How I use AI</a></li><li><a href="../../ai-tools/">AI tools</a></li><li><a href="../../skills/">Skill library</a></li><li><a href="../../miniapps/">MiniApps</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../posts/">Posts</a></li><li><a href="../../request/">Request</a></li><li><a href="../../th/">ไทย</a></li></ul></nav>
+</header>
+<main id="main">
+<article><h1>Translating Between Thai and English Without Losing the Speaker</h1><p class="meta">2027-01-01</p><p>"Readable" and "faithful" are different targets. A Thai sentence can become smooth English while quietly changing a condition, softening an obligation, or making a polite request sound like an order. The reverse happens too: English kept word for word in Thai often reads stiff and loses the force it had. I treat translation as evidence transport. What arrives at the other side should be the same claim, from the same speaker, with the same weight.</p>
+<p>That is the rule behind the language-translation skill in this site's skill library, and it is also the rule I apply to my own Thai and English writing for public projects.</p>
+<h2 id="what-has-to-survive-the-crossing">What has to survive the crossing</h2>
+<p>Five things have to arrive intact:</p>
+<ol>
+<li><strong>Intent.</strong> Is the speaker asking, offering, refusing, warning, or reporting? A translation that turns a request into a statement of fact has failed before vocabulary even enters the picture.</li>
+<li><strong>Logic.</strong> Negation, conditions, modality, tense, and uncertainty are part of the meaning. "Might," "must," "if," and "not" are not decoration. Removing or adding one changes what the sentence claims.</li>
+<li><strong>Speaker and relationship.</strong> Who is speaking, to whom, and from what position? Thai encodes this constantly through pronouns and sentence-final particles; English encodes it through forms of address, modal verbs, and softeners. Dropping that layer makes the words accurate and the utterance wrong.</li>
+<li><strong>Facts and identifiers.</strong> Names, numbers, units, dates, code, commands, placeholders, and links stay exact unless localization is explicitly requested. A translated UI string is text; a variable name is not.</li>
+<li><strong>Structure.</strong> Paragraphs, lists, emphasis, and line breaks carry information. A translation that merges steps or drops a list item has edited the document, not translated it.</li>
+</ol>
+<p>Omitting a safety qualification, adding a stronger claim, or cleaning up an ambiguity the source deliberately kept are all failures — even when the result reads better than the original.</p>
+<h2 id="thai-specifics-that-change-the-work">Thai specifics that change the work</h2>
+<p>Thai and English do not divide language the same way, and three differences matter every time.</p>
+<p>First, Thai does not put spaces between words the way English does. Segmentation is part of interpretation: the translator decides where words begin and end by meaning and context. In chat text there is also ordinary human typo noise — my own Thai messages routinely mix letters and layouts — so routing or translating real Thai often starts with careful normalisation that preserves what the writer meant, without silently "correcting" the person.</p>
+<p>Second, Thai pronouns and particles carry relationship and stance. A small particle can mark politeness, insistence, or softness; choosing the wrong pronoun can change who the speaker claims to be. English has to rebuild that stance with different tools — "Could you check this for me?" is not the same utterance as "Check this," even though both translate the same Thai request. The faithful choice depends on the relationship in the source, not on a fixed particle-for-word mapping.</p>
+<p>Third, English often forces choices Thai leaves implicit: articles, plural marking, tense. Making those choices explicit is necessary, but each one is a small interpretation. When the choice could change the meaning, the honest move is to flag it rather than bury it.</p>
+<p>Token counts sit underneath all of this. A token is not a character and not a word, and Thai is not segmented into tokens the way English is. Any claim about how many tokens a text uses should name the tokenizer and system it was measured on. Borrowing a number from another model or language is how a technical sentence becomes a false one.</p>
+<h2 id="a-process-i-can-defend">A process I can defend</h2>
+<p>The skill I use follows a strict order:</p>
+<ol>
+<li><strong>Identify the job.</strong> Source text, target language, audience, format, and any glossary or style constraints. If the target language cannot be determined, ask. Never invent missing content to fill the passage.</li>
+<li><strong>Translate the complete passage.</strong> Preserve meaning, intent, logical relationships, polarity, modality, uncertainty, tense, speaker, and cultural context. Retain ambiguity when the source is ambiguous; add a brief note, or ask, only when the ambiguity changes the meaning materially.</li>
+<li><strong>Write natural target-language prose.</strong> Idiomatic and accessible, with register and tone appropriate to the source and audience. No mechanical word-for-word output, no invented idioms, no unnatural Thai or stiff English. Literal translation only when literalness is what was asked for.</li>
+<li><strong>Protect the identifiers.</strong> Names, code, placeholders, numbers, units, dates, links, and Markdown structure stay unchanged unless localization of them was requested. Use a supplied glossary consistently, and never silently convert units or currencies.</li>
+<li><strong>Compare back against the source.</strong> Check for omissions, additions, negation, quantities, terminology, and formatting. For long texts, translate in ordered chunks with consistent terminology, and never claim that inaccessible parts were translated.</li>
+<li><strong>Return cleanly.</strong> The translation by default, with no preamble. Side-by-side comparisons, alternatives, or a glossary only when requested, or when a material ambiguity needs explaining.</li>
+</ol>
+<p>Reviewing someone else's translation uses the same discipline from the other side: separate definite errors from reasonable alternatives. Not every difference is a mistake, and manufacturing errors to look thorough is its own kind of inaccuracy.</p>
+<h2 id="language-choice-is-part-of-localization">Language choice is part of localization</h2>
+<p>Localization also means deciding which language an artifact belongs in. My standing rule is that public repositories and public-facing artifacts are in English from the start, while Thai is for private chat and documentation unless Thai is explicitly requested for a public piece. That decision is audience logic, not a judgment about the languages. A README, a skill, or a post should arrive in the language its readers will actually use — and the choice should be deliberate, not accidental leftovers from drafting.</p>
+<p>For high-stakes text — legal, medical, financial, or safety-critical — the bar rises: preserve every qualification, unit, and ambiguity, flag uncertain terminology openly, and recommend qualified human review. No translation workflow should claim certified accuracy it cannot demonstrate.</p>
+<h2 id="the-test-i-trust">The test I trust</h2>
+<p>After translating, I ask four questions of the result:</p>
+<ul>
+<li>Does it make the same claim, with the same conditions and the same uncertainty?</li>
+<li>Does the speaker sound like the same person, at the same distance from the listener?</li>
+<li>Did anything get added, dropped, or quietly strengthened?</li>
+<li>Where the source was ambiguous, is the ambiguity preserved — or honestly flagged?</li>
+</ul>
+<p>If all four pass, the translation is usually faithful even when it is not literal. If one fails, fluency will not save it.</p>
+<p>Meaning, tone, and logic are not the decoration around a translation. They are the cargo. The job is to deliver them intact — and to say so plainly when the road, the source, or the terminology does not allow it.</p></article>
+</main>
+<footer>
+<p>Indie for indie. Posts: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE-CONTENT">CC BY 4.0</a>. Skills and code: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE">MIT</a>, free and provided as is.
+<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.md">Project notice</a> (<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.th.md">ไทย</a>): replies can be slow and the site may pause. Opinions are personal; nothing here is sponsored.
+<a href="../../feed.xml">RSS</a> · <a href="https://github.com/klanarongz2009-sketch/BlogPost">Source</a></p>
+</footer>
+</body>
+</html>

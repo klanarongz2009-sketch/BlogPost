@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>An Agent System for One Worker: Context, Memory, Tools, Permissions, Verification | BlogPost by Bogus</title>
+<meta name="description" content="A solo worker does not need a louder chatbot. They need a small system around agents: a brief that fixes scope, memory that is kept in labelled layers, tools with declared limits, permissions that gate real-world actions, and verification that separates facts from confident summaries.">
+<link rel="alternate" type="application/rss+xml" title="BlogPost by Bogus" href="../../feed.xml">
+<style>:root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--mut:#9da7b3;--acc:#7cc4ff;--card:#161b22;--line:#30363d}
+@media (prefers-color-scheme: light){:root.auto{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--mut:#57606a;--acc:#0b63c5;--card:#f6f8fa;--line:#d0d7de}}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans",sans-serif}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1.4rem;border-bottom:1px solid var(--line)}
+.brand{font-size:1.35rem;font-weight:700;color:var(--fg);text-decoration:none}.tag{color:var(--mut);margin:.1rem 0 .8rem}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:0;margin:0 0 .9rem}nav a{text-decoration:none}nav a[aria-current]{font-weight:700;text-decoration:underline}
+main{padding-top:1rem;padding-bottom:2rem}h1{font-size:1.75rem;line-height:1.25}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.08rem}
+code{background:var(--card);padding:.1rem .3rem;border-radius:4px;font-size:.9em}pre{background:var(--card);padding:.8rem;border-radius:6px;overflow-x:auto;border:1px solid var(--line)}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid var(--acc);background:var(--card)}
+.meta{color:var(--mut);font-size:.9rem}.posts{list-style:none;padding:0}.posts li{margin:.7rem 0}
+footer{border-top:1px solid var(--line);padding:1rem;color:var(--mut);font-size:.9rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../">BlogPost by Bogus</a>
+<p class="tag">Indie for indie. Notes from a solo indie maker who builds with AI agents, for other indie makers.</p>
+<nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../how-i-use-ai/">How I use AI</a></li><li><a href="../../ai-tools/">AI tools</a></li><li><a href="../../skills/">Skill library</a></li><li><a href="../../miniapps/">MiniApps</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../posts/">Posts</a></li><li><a href="../../request/">Request</a></li><li><a href="../../th/">ไทย</a></li></ul></nav>
+</header>
+<main id="main">
+<article><h1>An Agent System for One Worker: Context, Memory, Tools, Permissions, Verification</h1><p class="meta">2027-01-01</p><p>When one person runs a project, that person is simultaneously the strategist, the builder, the reviewer, and the support desk. AI agents can take over slices of that work, but only if the system around them is designed. A model that answers well inside one chat is not yet a worker I can delegate to.</p>
+<p>I learned this by building real things with agents and watching where they failed. The failures were rarely about raw intelligence. They were about missing context, unclear permission, memory treated as magic, and results accepted before anyone checked them. The fix was not a better prompt. The fix was a small operating system for delegation.</p>
+<h2 id="the-five-layers">The five layers</h2>
+<h3 id="1-context-what-the-task-receives-now">1. Context: what the task receives now</h3>
+<p>Every task needs a brief that travels with it: the goal, the exact inputs, the allowed scope, and what must not be assumed. Without that, an agent fills gaps silently, and a fluent answer hides the invention.</p>
+<p>Context is also perishable. A decision made last month, a file state from yesterday, and a fact retrieved five minutes ago are three different kinds of evidence. A good brief names its sources and dates, so the worker can tell what was current when the task started.</p>
+<h3 id="2-memory-labelled-layers-not-a-magic-box">2. Memory: labelled layers, not a magic box</h3>
+<p>"Remember this" hides several different mechanisms. A system may still see earlier messages in the current conversation. It may search a memory store. It may read files the user keeps. Or it may have no access to any of that, and an honest system says so instead of performing recall.</p>
+<p>For solo work, I separate memory into layers:</p>
+<ul>
+<li><strong>Durable facts</strong> that change slowly: who the user is, standing preferences, long-running commitments.</li>
+<li><strong>Project state</strong>: what has been decided, what is still open, what was actually verified.</li>
+<li><strong>Task-local material</strong>: files and notes that belong to the current job only.</li>
+<li><strong>Temporary material</strong>: working notes that should never harden into permanent memory.</li>
+<li><strong>Uncertain conclusions</strong>: kept labelled as uncertain instead of being promoted to facts because they were written confidently once.</li>
+</ul>
+<p>Retrieval is not remembering correctly. A search can miss, return stale material, or fetch the related-but-wrong record. The check is behavioural: did the system actually read the named source, and can it show what it found? A claim of recall without a visible read is just a sentence.</p>
+<h3 id="3-tools-capability-is-not-permission">3. Tools: capability is not permission</h3>
+<p>An agent system needs declared tools: search, file access, code execution, repository writes, messaging. But listing a tool is not the same as authorising its use for a given task.</p>
+<p>Three distinctions matter. Read access is not write access. A connected service is not consent to act in it. And a tool that can send, buy, delete, or publish sits in a different risk class from one that can only read.</p>
+<p>Agent-to-agent work has the same shape. Delegation needs a channel or endpoint, an agreed format for passing work, and permissions on both sides. A shared protocol connection by itself does not create a conversation between agents, any more than two phones create a call because both have a speaker.</p>
+<h3 id="4-permissions-gates-where-the-real-world-begins">4. Permissions: gates where the real world begins</h3>
+<p>Inside a draft, mistakes are cheap. The moment an action leaves the draft — sending a message to a person, spending money, publishing, deleting — the system needs a gate.</p>
+<p>My rule is simple: approval belongs to one exact action with exact terms. A general "yes, go ahead" earlier does not cover a different recipient, price, or text later. Silence is not approval. A reaction is not approval. And when terms change, the review happens again with the new terms, not with a memory of the old one.</p>
+<p>This is not bureaucracy for its own sake. In my own request-handling workflow, for example, an external forwarding email waits for human review of the exact draft before anything is sent, and only a confirmed send triggers the follow-up bookkeeping. The gate is what stops a well-meant automation from becoming an unreviewed action in somebody else's inbox.</p>
+<h3 id="5-verification-facts-interpretation-unknowns">5. Verification: facts, interpretation, unknowns</h3>
+<p>The last layer is the one solo workers skip most, because checking feels slower than shipping. It is also the layer that decides whether delegation worked.</p>
+<p>Every result gets reported in three parts: what was verified, what is my interpretation of it, and what remains unknown. A diff reviewed before a merge. A test run with its scope stated. A live page checked after publishing, instead of assuming the push worked. And when an operation's outcome is uncertain — a send that may or may not have landed — the rule is to inspect before retrying, never to repeat the action blindly and hope.</p>
+<p>Self-review is not verification. An agent grading its own output, or a system summarising its own log as proof, has not produced independent evidence. The evidence is the file, the test output, the rendered page, the returned record.</p>
+<h2 id="a-handoff-i-can-actually-use">A handoff I can actually use</h2>
+<p>Putting the five layers together, a delegation brief for a solo worker looks like this:</p>
+<ul>
+<li><strong>Goal:</strong> the outcome, in one sentence, and how completion will be recognised.</li>
+<li><strong>Inputs:</strong> the named sources to read first, with dates where freshness matters.</li>
+<li><strong>Scope:</strong> what the agent may change, and the files or systems it must not touch.</li>
+<li><strong>Permissions:</strong> which real-world actions are pre-approved, which need a review of exact terms, and which are out of bounds.</li>
+<li><strong>Evidence required:</strong> the diff, test result, live check, or returned record that must exist before "done" is claimed.</li>
+<li><strong>Stop conditions:</strong> what to do when evidence is missing, sources conflict, or the agent cannot verify the result.</li>
+</ul>
+<p>With that brief, an agent can work unattended on the routine parts and hand back a reviewable package instead of a confident summary. Without it, the solo worker ends up doing the hardest work themselves: reconstructing what the agent actually did.</p>
+<h2 id="the-failure-modes-i-watch-for">The failure modes I watch for</h2>
+<ul>
+<li><strong>Confidence as evidence.</strong> Fluent text is not a test result.</li>
+<li><strong>Recall as theatre.</strong> "I remember" without a visible read of a source.</li>
+<li><strong>Permission by proximity.</strong> A connected tool treated as a standing invitation.</li>
+<li><strong>Blind retries.</strong> Repeating an uncertain send, order, or publish instead of inspecting first.</li>
+<li><strong>Memory pollution.</strong> Temporary task material hardening into permanent "facts."</li>
+<li><strong>Scope drift.</strong> A small task quietly becoming a redesign because nobody froze the brief.</li>
+</ul>
+<h2 id="the-loop">The loop</h2>
+<p>The system I keep coming back to is short:</p>
+<p><strong>Brief → retrieve with sources → act within permission → verify against evidence → report with limits.</strong></p>
+<p>An agent system for one worker is not a bigger model. It is a management system small enough to run alone: context that says where things came from, memory kept in labelled layers, tools with declared limits, permissions that gate the real world, and verification that refuses to call a summary a result.</p>
+<p>The worker stays accountable. The agents make the work faster — and, just as importantly, they make their own work easier to check.</p></article>
+</main>
+<footer>
+<p>Indie for indie. Posts: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE-CONTENT">CC BY 4.0</a>. Skills and code: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE">MIT</a>, free and provided as is.
+<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.md">Project notice</a> (<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.th.md">ไทย</a>): replies can be slow and the site may pause. Opinions are personal; nothing here is sponsored.
+<a href="../../feed.xml">RSS</a> · <a href="https://github.com/klanarongz2009-sketch/BlogPost">Source</a></p>
+</footer>
+</body>
+</html>

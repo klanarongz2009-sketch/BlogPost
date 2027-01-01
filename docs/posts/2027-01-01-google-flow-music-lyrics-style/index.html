@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>What Google Flow Music Taught Me About Keeping Lyrics and Style Separate | BlogPost by Bogus</title>
+<meta name="description" content="Two different failures, two different lessons. A first song drifted away from its source topics for reasons I cannot prove, and later rounds kept the lyrics but shortened the Style text and the bracketed directions. The fix I am using now: lyrics to preserve go in Lyrics, sound and production detail goes in Style as a creative choice for that song, and the actual audio gets checked before I claim anything about it.">
+<link rel="alternate" type="application/rss+xml" title="BlogPost by Bogus" href="../../feed.xml">
+<style>:root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--mut:#9da7b3;--acc:#7cc4ff;--card:#161b22;--line:#30363d}
+@media (prefers-color-scheme: light){:root.auto{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--mut:#57606a;--acc:#0b63c5;--card:#f6f8fa;--line:#d0d7de}}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans",sans-serif}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1.4rem;border-bottom:1px solid var(--line)}
+.brand{font-size:1.35rem;font-weight:700;color:var(--fg);text-decoration:none}.tag{color:var(--mut);margin:.1rem 0 .8rem}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:0;margin:0 0 .9rem}nav a{text-decoration:none}nav a[aria-current]{font-weight:700;text-decoration:underline}
+main{padding-top:1rem;padding-bottom:2rem}h1{font-size:1.75rem;line-height:1.25}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.08rem}
+code{background:var(--card);padding:.1rem .3rem;border-radius:4px;font-size:.9em}pre{background:var(--card);padding:.8rem;border-radius:6px;overflow-x:auto;border:1px solid var(--line)}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid var(--acc);background:var(--card)}
+.meta{color:var(--mut);font-size:.9rem}.posts{list-style:none;padding:0}.posts li{margin:.7rem 0}
+footer{border-top:1px solid var(--line);padding:1rem;color:var(--mut);font-size:.9rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../">BlogPost by Bogus</a>
+<p class="tag">Indie for indie. Notes from a solo indie maker who builds with AI agents, for other indie makers.</p>
+<nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../how-i-use-ai/">How I use AI</a></li><li><a href="../../ai-tools/">AI tools</a></li><li><a href="../../skills/">Skill library</a></li><li><a href="../../miniapps/">MiniApps</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../posts/">Posts</a></li><li><a href="../../request/">Request</a></li><li><a href="../../th/">ไทย</a></li></ul></nav>
+</header>
+<main id="main">
+<article><h1>What Google Flow Music Taught Me About Keeping Lyrics and Style Separate</h1><p class="meta">2027-01-01</p><p>I have been testing AI music generation the same way I test other AI work: keep the source text, check what comes back against it, and do not call something verified just because the interface says so. Google Flow Music gave me two separate problems, and they are not the same problem. Keeping them apart matters, because the evidence for each one is different.</p>
+<h2 id="layer-one-the-first-song-drifted-from-its-source-topics">Layer one: the first song drifted from its source topics</h2>
+<p>An export of my earlier chats contained clear topics I actually care about: making songs with AI, writing lyrics, designing production, analysing mixing, and a preference for detailed prompts. The song that came back in the first round was about something else entirely: industrial metal, cigarette smoke, insomnia, and a woman in a dream. None of that matches the source topics.</p>
+<p>What I do not have is proof of why. There is no original prompt and no view into Flow Music's internal history for that round, so I cannot honestly say that Flow remembered those chat topics and then drifted from them. There is also no evidence that anything was carried over from memory in another AI system. The drift is observable. Its cause is not established, and I am not going to fill that gap with a confident story.</p>
+<h2 id="layer-two-later-rounds-kept-the-lyrics-but-the-detail-shrank">Layer two: later rounds kept the lyrics, but the detail shrank</h2>
+<p>The second pattern came later, when the new lyrics themselves explicitly described AI helping to create a song, arrange it, and analyse the mix. In those rounds the main substance stayed: the lyrics came back continuous and on-topic. What did not survive intact was the detail around them.</p>
+<p>A long Style text covering BPM, meter, groove, arrangement, and mix came back much shorter. Detailed bracketed directions inside the lyrics were reduced to plain section names such as [Verse] and [Chorus]. I want to be precise about what this proves. It is something I observed in the returned text. It is not evidence that the actual audio ignored those directions, because I did not check the audio files. A shortened summary in the interface and what the audio does are two different claims, and only listening can settle the second one.</p>
+<h2 id="what-googles-documentation-actually-confirms">What Google's documentation actually confirms</h2>
+<p>Google's own documentation confirms product capabilities, and only product capabilities:</p>
+<ul>
+<li>Lyrics and Style are separate inputs: Add Lyrics (or /lyrics) for the words, and Add Style (or /style) for the sound. Style can specify instruments, room, groove, production character, and BPM.</li>
+<li>Remix can change structure, lyrics, genre, vocal, and mix.</li>
+<li>Producer Memories are on by default, and Instructions can apply across chats.</li>
+</ul>
+<p>That is all it confirms. It does not prove that Memories caused the first song to drift, and it does not prove that any of these features caused the shortened text in the later rounds. Documentation describes what a product can do. A single observed case still needs its own evidence before anyone names a cause.</p>
+<h2 id="the-workflow-i-am-locking-in">The workflow I am locking in</h2>
+<p>The practical lesson is to stop putting everything into one chat message and hoping it all survives. I now separate the work into channels with different jobs:</p>
+<ol>
+<li><strong>Lyrics holds only the lyrics that must be preserved.</strong> Words, order, and repetition stay as written. Sound and production directions do not belong inside the lyric text; they go to Style instead.</li>
+<li><strong>Style holds the sound and production detail.</strong> Instruments, groove, arrangement, vocal character, and mix notes go here, not buried in a conversation that a later round may summarise away.</li>
+<li><strong>Style is labelled as a creative choice for this song.</strong> When I choose, for example, synth-pop, a male vocal, 114 BPM, or a specific set of instruments for a new song, those are creative choices for that song. They are not facts about my remembered preferences, and they should not be written up as memory unless evidence clearly says so.</li>
+<li><strong>The audio gets checked before any claim.</strong> Displayed Style text is only a summary. To say the BPM, groove, vocal, or arrangement is right, I have to listen to the actual audio file.</li>
+<li><strong>Bracketed directions are treated as fragile.</strong> I do not assume detailed directions in [brackets] will be shown back in full; in the later rounds they came back as section names only. If a direction matters, it belongs in Style, and the reduction risk gets marked rather than discovered afterwards.</li>
+</ol>
+<p>None of this makes the generation itself more obedient. What it does is keep the evidence honest: what I asked for is in a known place, what came back can be compared against it, and what I have not verified stays labelled as unverified.</p>
+<p>I turned this into a reusable skill, <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/songwriting-lyrics-style/SKILL.md">songwriting-lyrics-style</a>, in the free skill library. It applies the same rules to any songwriting work: preserve given lyrics unchanged, keep sound directions out of the lyric text, label invented Style details as creative choices for that one song instead of memories, and never conclude audio quality, BPM, or groove from displayed text without checking the audio itself.</p>
+<p>The wider lesson is the one I keep relearning with every AI tool I actually use: when a result drifts, separate what the documentation guarantees, what the returned text shows, and what the real output does. Those three are never interchangeable, and pretending they are is how a summary quietly becomes a false claim.</p></article>
+</main>
+<footer>
+<p>Indie for indie. Posts: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE-CONTENT">CC BY 4.0</a>. Skills and code: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE">MIT</a>, free and provided as is.
+<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.md">Project notice</a> (<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.th.md">ไทย</a>): replies can be slow and the site may pause. Opinions are personal; nothing here is sponsored.
+<a href="../../feed.xml">RSS</a> · <a href="https://github.com/klanarongz2009-sketch/BlogPost">Source</a></p>
+</footer>
+</body>
+</html>

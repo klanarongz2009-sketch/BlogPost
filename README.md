@@ -33,7 +33,7 @@
 | [ai-memory-continuity](skills/ai-memory-continuity/SKILL.md) | find relevant long-term context in your memory files before personalized work | any AI; memory files or a memory tool |
 | [ai-coding-video](skills/ai-coding-video/SKILL.md) | make, edit, animate and render a video by writing code | a terminal and a video renderer; HyperFrames needs Node.js 22+ and FFmpeg |
 | [language-translation](skills/language-translation/SKILL.md) | translate and localize text while preserving intent, context, tone, and structure | any AI that understands both languages |
-| [songwriting-lyrics-style](skills/songwriting-lyrics-style/SKILL.md) | keep song lyrics and style separate, with invented style labelled as a creative choice | any AI or music generator |
+| [songwriting-lyrics-style](skills/songwriting-lyrics-style/SKILL.md) | keep bracketed sound directions inside lyrics, with invented style labelled as a creative choice | any AI or music generator |
 
 Only skills Bogus chose for other AIs are published; new skills suitable for other AIs are added after the same provider-neutral rewrite (see [skills/README.md](skills/README.md)).
 

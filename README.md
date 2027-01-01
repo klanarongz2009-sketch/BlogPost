@@ -10,7 +10,7 @@
 
 - **About** and **How I use AI**: sub-agents, memory files, verification, scheduled routines, Thai AI quality testing.
 - **AI tools I use**: what I use each assistant or model for. Opinions, not endorsements; nothing is sponsored.
-- **Free skill library** in [`skills/`](skills/): sixteen standalone `SKILL.md` files that work with any AI assistant or agent, MIT licensed.
+- **Free skill library** in [`skills/`](skills/): nineteen standalone `SKILL.md` files that work with any AI assistant or agent, MIT licensed.
 - **MiniApps** and **Projects**: new apps built from scratch by different AIs (one AI per app), TER-AI, and Tagentic1.
 - **Posts**, with an [RSS feed](https://klanarongz2009-sketch.github.io/BlogPost/feed.xml).
 
@@ -34,6 +34,9 @@
 | [ai-coding-video](skills/ai-coding-video/SKILL.md) | make, edit, animate and render a video by writing code | a terminal and a video renderer; HyperFrames needs Node.js 22+ and FFmpeg |
 | [language-translation](skills/language-translation/SKILL.md) | translate and localize text while preserving intent, context, tone, and structure | any AI that understands both languages |
 | [songwriting-lyrics-style](skills/songwriting-lyrics-style/SKILL.md) | keep bracketed sound directions inside lyrics, with invented style labelled as a creative choice | any AI or music generator |
+| [evidence-check-before-claim](skills/evidence-check-before-claim/SKILL.md) | verify a result against its primary artifact before claiming it is done | any AI; artifact access for a confirmed claim |
+| [solo-repo-release-check](skills/solo-repo-release-check/SKILL.md) | pre-release check for a solo repo: tests, docs, version/license, spec claims, diff, secret scan | a terminal recommended |
+| [accessibility-real-user-test](skills/accessibility-real-user-test/SKILL.md) | test with a screen reader or real users: reading order, focus, keyboard, labels, announcements | assistive technology or a real user |
 
 Only skills Bogus chose for other AIs are published; new skills suitable for other AIs are added after the same provider-neutral rewrite (see [skills/README.md](skills/README.md)).
 

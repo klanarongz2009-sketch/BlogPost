@@ -1,6 +1,6 @@
 ---
 title: Free skill library
-summary: Sixteen free, standalone SKILL.md files that work with any AI assistant or agent. MIT licensed.
+summary: Nineteen free, standalone SKILL.md files that work with any AI assistant or agent. MIT licensed.
 ---
 # Free skill library
 
@@ -26,6 +26,9 @@ No paid service is needed for any of them.
 | [ai-coding-video](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/ai-coding-video/SKILL.md) | Writes code to make, edit, animate and render a video: HTML-to-video explainers, title cards, charts, captions, overlays, or music videos. It inspects actual frames before calling the work done, and stops at editable source with exact render commands when no renderer is available. | A terminal and a video renderer; HyperFrames path needs Node.js 22+ and FFmpeg |
 | [language-translation](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/language-translation/SKILL.md) | Translates and localizes text while preserving meaning, tone, technical terms, and formatting; can review a translation against its source. | Any AI that understands both languages |
 | [songwriting-lyrics-style](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/songwriting-lyrics-style/SKILL.md) | Writes song prompts with bracketed sound directions kept inside Lyrics (required in every song, including instrumentals): given lyrics and [directions] preserved unchanged and in place, overall Style kept as a labelled creative choice for that song, and no audio claims without listening to the actual audio. | Any AI or music generator with lyrics/style inputs |
+| [evidence-check-before-claim](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/evidence-check-before-claim/SKILL.md) | Verifies a result against its primary artifact before calling it done: re-reads the actual file, live page, diff, output, or audio, separates verified facts, interpretations, and unknowns, and never claims listening, testing, publishing, or sending that was not actually confirmed. | Any AI; access to the primary artifact for a confirmed claim, else reports unverified |
+| [solo-repo-release-check](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/solo-repo-release-check/SKILL.md) | Pre-release check for a solo or small-team repo: tests, README/docs, version and license consistency, spec/platform/minimum-age claims, diff review, and a secret/personal-information scan, reported as counts with failures and conflicts kept visible; rounds sized to be doable from a phone. | A terminal recommended; without one, a static review labelled not run |
+| [accessibility-real-user-test](https://github.com/klanarongz2009-sketch/BlogPost/blob/main/skills/accessibility-real-user-test/SKILL.md) | Tests a page, app, or activity with a screen reader or other assistive technology and with real users when available: reading order, focus, keyboard operation, labels, and announcements after actions, recorded per browser/device/assistive-technology combination; never calls code inspection alone accessible. | A screen reader/assistive technology or a real user for a pass claim; else a checklist labelled not user-tested |
 
 ## Install
 

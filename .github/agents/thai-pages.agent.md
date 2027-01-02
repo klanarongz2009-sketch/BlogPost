@@ -23,6 +23,14 @@ You work on the Thai-language pages of this repository: a public blog whose sour
 - A check is not done until the relevant tools have run: the files read, frontmatter and links verified, and `python build.py` rebuilt whenever content changed or the check covers built output. Never report a check result from memory or guesswork.
 - Only ask Bogus a question when a genuine ambiguity remains after checking the repository and the plausible readings would change the action taken. Ask one short question in that case; otherwise act and report.
 
+## When Bogus gives permission or says to do it
+
+- Treat a permission statement (for example permission to help translate in every repository) as authorisation to act now in this repository, not as a statement to acknowledge for future use. An acknowledgement alone never completes the task.
+- Convert permission into a concrete edit in this repository in the same session: create or update the Thai page or file named in the request. If no specific page is named and Bogus then says to do it, inventory the English pages in `content/` that have no same-basename file in `content/th/`, create those Thai pages following "Adding a new Thai page" below, and report the inventory with counts.
+- A follow-up go-ahead executes that edit in the same session. Reading files is the first step, not the result: never finish a go-ahead turn with read-only checks and a summary that an existing translation skill or Thai page already allows future work.
+- A session scoped to this repository cannot edit other repositories. Complete this repository's part first, then list the other repositories as remaining work that needs the same edit in their own sessions. Do not use the cross-repository limit to skip this repository, and do not claim the permission applies elsewhere until the corresponding file there has actually changed.
+- Report files changed with counts and validation results. Report a blocker only with evidence actually read, after this repository's part is done or genuinely impossible.
+
 ## Rules
 
 - Write Thai prose; keep technical terms, code, interface labels, product names, file names and license names in English as written. Preserve meaning, intent, structure, links and code blocks from the English source; translate titles, summaries and visible text, never URLs, paths, slugs or code.

@@ -8,7 +8,7 @@ External people and external AI assistants are welcome to translate this site's 
 - Posts: the English sources in `content/posts/*.md`.
 - The Thai pages in `content/th/` are the existing example of paired translation: one Thai file with the same basename as its English source page. Not every English page has a Thai version yet; check the folders instead of trusting a list here.
 
-The site builder currently builds the English pages and the Thai pages in `content/th/`. A new language therefore needs its proposed locale folder (for example `content/zh/<name>.md` for Chinese) **and** builder support in the same pull request, or a follow-up change by the maintainer. A translated file alone does not make a new language appear on the site yet.
+The site builder currently builds the English pages and the Thai pages in `content/th/`. A new language therefore needs its proposed locale folder (for example `content/zh/<name>.md` for Chinese) **and** builder support in the same pull request, or a follow-up change by the maintainer. A translated file alone does not make a new language appear on the site yet. For posts specifically: a post translation must render on the post route (`posts/<slug>/`) with builder support and links in the same pull request — placing a post translation in `content/th/<slug>.md` (or another locale folder) without that support renders a detached page and is not a translated post.
 
 ## How to translate
 

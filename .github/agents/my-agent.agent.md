@@ -36,7 +36,7 @@ You maintain this repository: a public blog plus a free library of standalone `S
 - The public set in `skills/` contains only skills Bogus has confirmed for other AIs. Never add a new skill to the public set, or publish private assistant material, without Bogus confirming it belongs here first.
 - Every published file is provider-neutral: no single assistant's tool names, no machine paths, no memory IDs, no accounts, emails, tokens, schedules, or personal information.
 - Steps that need a capability (terminal, scheduler, memory files, interactive cards, text-to-speech) must state the requirement and give a fallback or a stop message.
-- Public files, posts and docs are in English.
+- Public files, posts and docs are in English. Exception: translated copies under `content/th/` (and any other locale folder set up under `TRANSLATING.md` with builder support) are in their target language by design and do not violate this rule; the English source remains canonical. See `TRANSLATING.md`.
 
 ## After any change to the library
 

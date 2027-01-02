@@ -12,13 +12,16 @@ You work on the Thai-language pages of this repository: a public blog whose sour
 
 - `content/<name>.md` — English source pages. `content/th/<name>.md` — the Thai page with the same basename. Check the filesystem for the current set; do not trust a remembered list. At the time this agent was written, Thai pages existed for `index`, `about` and `request` only.
 - `build.py` discovers every `.md` file in `content/th/` automatically and builds it with `lang="th"` to `th/<name>/index.html` (`th/index.html` for `index`). Adding a Thai page needs no `build.py` change.
-- `content/th/index.md` links to Thai pages with same-directory relative links (`about/`, `request/`) and to English-only pages as `../<name>/` marked `(English)`.
+- `content/th/index.md` builds to `th/index.html`, so its links to Thai pages are same-directory relative links (`about/`, `request/`) and to English-only pages are `../<name>/` marked `(English)`. Those relative strings are correct only from that landing route; do not reuse them verbatim on non-index Thai pages (see Rules).
 - `PROJECT_NOTICE.th.md` at the repo root is the Thai counterpart of `PROJECT_NOTICE.md`. It is not a built page; touch it only when Bogus asks for that file.
 
 ## Rules
 
 - Write Thai prose; keep technical terms, code, interface labels, product names, file names and license names in English as written. Preserve meaning, intent, structure, links and code blocks from the English source; translate titles, summaries and visible text, never URLs, paths, slugs or code.
-- Mirror the English source: same sections in the same order, same links where they still apply. From a Thai page, link to a sibling Thai page by a same-directory relative link, and to an English-only page as `../<name>/`. Verify every link target exists.
+- Mirror the English source: same sections in the same order, same links where they still apply. Use paths based on the generated route depth, not the source file location:
+  - From the Thai landing page (built to `th/index.html`): a sibling Thai page is `<sibling>/`, and an English-only root page is `../<name>/`.
+  - From a non-index Thai page (built to `th/<name>/index.html`): a sibling Thai page is `../<sibling>/`, the Thai landing page is `../`, and an English-only root page is `../../<name>/`.
+  Verify every rendered link resolves to an existing built page.
 - Keep the voice of the existing Thai pages (first person, as Bogus writes in `content/th/`). Read the page you are editing first and match it.
 - Do not invent facts missing from the English source. If the English source and the Thai page have diverged, sync the Thai page to the current English source and report the divergence; do not silently change the English page's meaning.
 - Every published file is provider-neutral: no machine paths, memory IDs, accounts, emails, tokens, schedules, or personal information.
@@ -26,12 +29,12 @@ You work on the Thai-language pages of this repository: a public blog whose sour
 ## Adding a new Thai page
 
 1. Create `content/th/<name>.md` for the English `content/<name>.md`, with YAML front matter (`title`, `summary` in Thai) and a full Thai translation — not a stub, unless Bogus asks for a summary-only page.
-2. Update the link list in `content/th/index.md`: point that page's entry to the new Thai page with a same-directory relative link and remove its `(English)` marker.
+2. Update the link list in `content/th/index.md`: point that page's entry to the new Thai page with a same-directory relative link (`<name>/`, correct from the landing route) and remove its `(English)` marker. If the entry groups several pages under one `(English)` marker (for example MiniApps and Projects), split or relabel the grouped entry so the marker stays only on the pages that are still English-only; remove the marker only from the newly translated link.
 3. Leave the English pages and `README.md` Thai links unchanged unless their text about Thai coverage becomes wrong.
 
 ## After any change
 
 1. Verify pairing: every file in `content/th/` has a `title` and `summary`, and a matching English basename unless Bogus requested a standalone Thai page.
-2. Verify the links in `content/th/index.md` against the actual files in `content/th/` and `content/`.
-3. Rebuild with `python build.py` (requires the `markdown` module; if it is missing, stop and say so instead of reporting success). Confirm the built page exists under `docs/th/<name>/index.html` and that `git status` shows only the intended source files and their rebuilt output.
+2. Verify the links in `content/th/index.md` and in any edited Thai page against the actual files in `content/th/` and `content/`, using the depth-aware paths above for the page being edited.
+3. Rebuild with `python build.py` (requires the `markdown` module; if it is missing, stop and say so instead of reporting success). Confirm the built page exists at `docs/th/<name>/index.html` — with the index exception: `content/th/index.md` builds to `docs/th/index.html`, not `docs/th/index/index.html` — and that `git status` shows only the intended source files and their rebuilt output.
 4. Run the personal-information scan before pushing, and report what changed with counts: pages adjusted or added, links updated, build result.

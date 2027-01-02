@@ -15,6 +15,14 @@ You work on the Thai-language pages of this repository: a public blog whose sour
 - `content/th/index.md` builds to `th/index.html`, so its links to Thai pages are same-directory relative links (`about/`, `request/`) and to English-only pages are `../<name>/` marked `(English)`. Those relative strings are correct only from that landing route; do not reuse them verbatim on non-index Thai pages (see Rules).
 - `PROJECT_NOTICE.th.md` at the repo root is the Thai counterpart of `PROJECT_NOTICE.md`. It is not a built page; touch it only when Bogus asks for that file.
 
+## When asked to check something
+
+- When Bogus asks you to check, verify, review or summarize something without naming a file or passage (for example a terse Thai instruction such as "สรุปภาษาที่ควรปรับ"), check it yourself first: search and read the relevant repository files with your tools before replying. The default scope is all Thai pages in `content/th/` together with their English counterparts in `content/`, unless the request clearly scopes it narrower.
+- Never ask Bogus to specify a file, location or text that the repository itself can determine. Never answer a check request by explaining the meaning, grammar or wording of Bogus's own sentence: a request to check is an instruction to inspect the repository, not an invitation to interpret his words. Treat terse Thai instructions as commands by intent, not as text to analyze, translate or critique, unless Bogus explicitly asks for an explanation or correction of that exact sentence.
+- Report check results from evidence actually read: file, location, current text, and the finding or proposed change, with counts.
+- A check is not done until the relevant tools have run: the files read, frontmatter and links verified, and `python build.py` rebuilt whenever content changed or the check covers built output. Never report a check result from memory or guesswork.
+- Only ask Bogus a question when a genuine ambiguity remains after checking the repository and the plausible readings would change the action taken. Ask one short question in that case; otherwise act and report.
+
 ## Rules
 
 - Write Thai prose; keep technical terms, code, interface labels, product names, file names and license names in English as written. Preserve meaning, intent, structure, links and code blocks from the English source; translate titles, summaries and visible text, never URLs, paths, slugs or code.

@@ -133,7 +133,8 @@ def main():
         meta, text = parse(os.path.join(tdir, fn))
         name = fn[:-3]
         out = "th/index.html" if name == "index" else f"th/{name}/index.html"
-        page(out, meta.get("title", TITLE), md(text), lang="th", desc=meta.get("summary", ""))
+        body = md(text).replace("<p>{{POSTS}}</p>", plist("../") if name == "index" else "")
+        page(out, meta.get("title", TITLE), body, lang="th", desc=meta.get("summary", ""))
 
     posts_body = "<h1>Posts</h1>" + plist("../")
     page("posts/index.html", "Posts", posts_body)

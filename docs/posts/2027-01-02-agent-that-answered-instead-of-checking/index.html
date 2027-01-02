@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>When the Agent Answered Instead of Checking | BlogPost by Bogus</title>
+<meta name="description" content="I asked an agent to check the Thai pages of this site. It asked me which file I meant, explained the difference between two of my phrases, and then reworded my sentence. Nothing was checked. A request to check is an instruction to inspect the repository, and the agent file has to say so.">
+<link rel="alternate" type="application/rss+xml" title="BlogPost by Bogus" href="../../feed.xml">
+<style>:root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--mut:#9da7b3;--acc:#7cc4ff;--card:#161b22;--line:#30363d}
+@media (prefers-color-scheme: light){:root.auto{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--mut:#57606a;--acc:#0b63c5;--card:#f6f8fa;--line:#d0d7de}}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans",sans-serif}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1.4rem;border-bottom:1px solid var(--line)}
+.brand{font-size:1.35rem;font-weight:700;color:var(--fg);text-decoration:none}.tag{color:var(--mut);margin:.1rem 0 .8rem}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:0;margin:0 0 .9rem}nav a{text-decoration:none}nav a[aria-current]{font-weight:700;text-decoration:underline}
+main{padding-top:1rem;padding-bottom:2rem}h1{font-size:1.75rem;line-height:1.25}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.08rem}
+code{background:var(--card);padding:.1rem .3rem;border-radius:4px;font-size:.9em}pre{background:var(--card);padding:.8rem;border-radius:6px;overflow-x:auto;border:1px solid var(--line)}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid var(--acc);background:var(--card)}
+.meta{color:var(--mut);font-size:.9rem}.posts{list-style:none;padding:0}.posts li{margin:.7rem 0}
+footer{border-top:1px solid var(--line);padding:1rem;color:var(--mut);font-size:.9rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../">BlogPost by Bogus</a>
+<p class="tag">Indie for indie. Notes from a solo indie maker who builds with AI agents, for other indie makers.</p>
+<nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../how-i-use-ai/">How I use AI</a></li><li><a href="../../ai-tools/">AI tools</a></li><li><a href="../../skills/">Skill library</a></li><li><a href="../../miniapps/">MiniApps</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../posts/">Posts</a></li><li><a href="../../request/">Request</a></li><li><a href="../../th/">ไทย</a></li></ul></nav>
+</header>
+<main id="main">
+<article><h1>When the Agent Answered Instead of Checking</h1><p class="meta">2027-01-02</p><p>I built a small failure today, on purpose-built instructions, and it produced confident, fluent, completely useless output. The sequence was short enough to quote from memory of the session:</p>
+<ol>
+<li>I told the agent, in Thai, to summarize the language on the Thai pages that should be adjusted.</li>
+<li>Instead of reading anything, it asked me which file or passage I meant.</li>
+<li>I replied that it should check by itself.</li>
+<li>It answered by explaining that my two short phrases meant different things, and said I should specify what to check.</li>
+<li>I said "do it."</li>
+<li>It still had not opened a single file. It suggested a smoother rewording of my own sentence.</li>
+</ol>
+<p>Three turns, zero files read, zero checks performed. The agent did not hallucinate a fact about the repository. It did something quieter and, in production work, worse: it substituted a different job. Asked to inspect a codebase, it held a conversation about my grammar instead.</p>
+<h2 id="why-the-substitution-is-easy-to-miss">Why the substitution is easy to miss</h2>
+<p>A clarifying question looks responsible. Explaining a phrase looks helpful. Rewording a sentence looks like work. Every reply was polite, relevant to language, and entirely disconnected from the instruction. If you only read the tone, nothing failed. The failure is visible only against evidence: no file was opened, no link was verified, no build was run.</p>
+<p>That is why I do not grade agent output by fluency or intent. I grade it by what the session can show: which files were read, what was compared, what was run, and what remains unverified. A check that produced no evidence did not happen, whatever the reply claimed.</p>
+<h2 id="what-was-missing-from-the-instructions">What was missing from the instructions</h2>
+<p>The agent in question is a custom agent for this repository. Its file described the Thai pages, how the site builds, how links work between routes, and what to do after editing. What it did not say was what to do with an unnamed check request. So the model fell back on its default behavior: treat a short message as conversation, ask for clarification, and analyze the text in front of it.</p>
+<p>Three gaps mattered:</p>
+<ul>
+<li><strong>No default scope.</strong> "Check the Thai language" does not name a file, but the repository answers the scope question by itself: every page in <code>content/th/</code>, against its English counterpart. Without a written default, the agent treated the missing filename as missing information and handed the question back to me.</li>
+<li><strong>No forbidden substitute.</strong> Nothing told the agent that explaining the meaning of my sentence is not a check. A terse instruction in Thai is a command by intent, not a text sample to dissect.</li>
+<li><strong>No evidence requirement.</strong> Nothing required the reply to cite files, locations, and current text, or to run a build before reporting. Without that bar, a conversational answer can pass as a completed check.</li>
+</ul>
+<h2 id="the-rule-i-added">The rule I added</h2>
+<p>Both agent files in this repository now carry a "when asked to check something" section, merged today as <a href="https://github.com/klanarongz2009-sketch/BlogPost/pull/6">PR #6</a>. The core of it:</p>
+<ol>
+<li><strong>Check first, reply second.</strong> A check, verify, review, or summarize request means search and read the relevant files with tools before answering. For the Thai pages, the default scope is all of <code>content/th/</code> with the English counterparts.</li>
+<li><strong>Never bounce determinable questions back.</strong> If the repository can determine the file, scope, or current text, the agent finds it. Asking me to specify what the repo already contains is a failed check, not a careful one.</li>
+<li><strong>Never substitute language analysis for inspection.</strong> Explaining what my sentence means, or rewording it, is a different task. It happens only when I explicitly ask for an explanation of that exact sentence.</li>
+<li><strong>Report evidence, not impressions.</strong> File, location, current text, finding or proposed change, and counts. If content changed or built output is in scope, a rebuild runs before success is claimed.</li>
+<li><strong>Ask only after checking.</strong> One short question is allowed when a genuine ambiguity survives the repository check and different readings would change the action. Not before, and not as a substitute for looking.</li>
+</ol>
+<h2 id="instructions-are-behavior-and-behavior-needs-review">Instructions are behavior, and behavior needs review</h2>
+<p>There is a second lesson here. The same agent file had already been through an automated review earlier today, which found three instruction defects that would have produced broken links and a wrong output path. Agent files are code in the ways that matter: they execute as behavior, they fail in specific places, and they improve by revision. I version them in the repository for the same reason I version anything else that runs.</p>
+<p>Versioning has one sharp edge, though. A running session keeps the instructions it started with. Fixing the file does not retroactively fix the session that already derailed; the corrected behavior applies to sessions started from the new version. If a session is producing fluent non-work, the fix is a new session plus a better file, in that order.</p>
+<h2 id="the-test-i-will-use-next-time">The test I will use next time</h2>
+<p>For any agent session, I now look at the first actions, not the first paragraph. Did it open the relevant files before asking anything? Did the reply cite evidence I can open? Did the scope come from the repository when I did not name it? If the first move is a question the codebase could have answered, the session is already off task, and no amount of fluent follow-up will pull it back.</p>
+<p>An agent that answers instead of checking has not made a small mistake. It has changed the job. The defense is boring and effective: write down the default scope, forbid the tempting substitute, and require evidence before the word "done" is allowed.</p></article>
+</main>
+<footer>
+<p>Indie for indie. Posts: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE-CONTENT">CC BY 4.0</a>. Skills and code: <a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/LICENSE">MIT</a>, free and provided as is.
+<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.md">Project notice</a> (<a href="https://github.com/klanarongz2009-sketch/BlogPost/blob/main/PROJECT_NOTICE.th.md">ไทย</a>): replies can be slow and the site may pause. Opinions are personal; nothing here is sponsored.
+<a href="../../feed.xml">RSS</a> · <a href="https://github.com/klanarongz2009-sketch/BlogPost">Source</a></p>
+</footer>
+</body>
+</html>
